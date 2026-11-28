@@ -1,0 +1,165 @@
+{
+  "name": "onec-xml-sync",
+  "displayName": "1C: выгрузка и загрузка XML",
+  "description": "Выгрузка и загрузка конфигурации 1С в XML-файлы через пакетный режим Конфигуратора",
+  "version": "0.1.21",
+  "icon": "media/icon.png",
+  "publisher": "onec-xml-sync",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "onec.dumpConfigToFiles",
+        "title": "Выгрузить конфигурацию в файлы",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "onec.loadConfigFromFiles",
+        "title": "Загрузить конфигурацию из файлов",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "onec.updateDBCfg",
+        "title": "Обновить базу данных",
+        "icon": "$(database)"
+      },
+      {
+        "command": "onec.publishMobileApp",
+        "title": "Опубликовать МП",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "onec.startDebug",
+        "title": "Запуск отладки",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "onec.stopDebug",
+        "title": "Прекратить отладку",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "configuration": {
+      "title": "1C XML",
+      "properties": {
+        "onec.infobasePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Путь к файловой информационной базе или строка серверной базы вида `Srvr=server;Ref=base`."
+        },
+        "onec.platformPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Путь к `1cv8.exe`. Пустое значение — поиск в типичных каталогах Program Files."
+        },
+        "onec.user": {
+          "type": "string",
+          "default": "",
+          "description": "Пользователь информационной базы. Если пусто, /N и /P не передаются."
+        },
+        "onec.password": {
+          "type": "string",
+          "default": "",
+          "description": "Пароль пользователя информационной базы. Необязателен. Хранится в настройках и не пишется в журнал."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "onec-xml-sync",
+          "title": "1C XML",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "onec-xml-sync": [
+        {
+          "type": "webview",
+          "id": "onecXmlSync.actions",
+          "name": "Конфигурация"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "onec.dumpConfigToFiles",
+          "group": "navigation@20"
+        },
+        {
+          "command": "onec.loadConfigFromFiles",
+          "group": "navigation@21"
+        },
+        {
+          "command": "onec.updateDBCfg",
+          "group": "navigation@22"
+        },
+        {
+          "command": "onec.publishMobileApp",
+          "group": "navigation@23"
+        },
+        {
+          "command": "onec.startDebug",
+          "group": "navigation@24"
+        },
+        {
+          "command": "onec.stopDebug",
+          "group": "navigation@25"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "onec.dumpConfigToFiles",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@20"
+        },
+        {
+          "command": "onec.loadConfigFromFiles",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@21"
+        },
+        {
+          "command": "onec.updateDBCfg",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@22"
+        },
+        {
+          "command": "onec.publishMobileApp",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@23"
+        },
+        {
+          "command": "onec.startDebug",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@24"
+        },
+        {
+          "command": "onec.stopDebug",
+          "when": "view == onecXmlSync.actions",
+          "group": "navigation@25"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "node ./node_modules/typescript/bin/tsc -p ./",
+    "watch": "node ./node_modules/typescript/bin/tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --allow-missing-repository --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "1.85.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {}
+}
